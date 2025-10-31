@@ -31,7 +31,7 @@ def get_weather(city: str):
     dict: weather details in json format
     """
     try:
-        api_key="61d1250bc5bf3887507a49de87299de7"
+        api_key=os.getenv("WEATHER_API_KEY")
         url= f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}"
         response =requests.get(url)
         return response.json()
@@ -81,7 +81,7 @@ def get_news(topic: str):
     topic(str):topic top search news for(eg- technology , cricket etc)
     """
     try:
-        api_key="61aaecf7a6e140998b7a47d3c926c24b"
+        api_key=os.getenv("NEWS_API_KEY")
         url= f"https://newsapi.org/v2/everything?q={topic}&apiKey={api_key}&pageSize=5&sortBy=publishedAt"
         response =requests.get(url)
         return response.json().get("articles",[])
@@ -145,7 +145,7 @@ def find_local_events(city: str):
     """
 
     try:
-        api_key="85f774b0a8b1986605d4aba538e514ebd7e8d14db21401a0dd0d05cb87a30b1f"
+        api_key=os.getenv("SERPAPI_KEY")
         url= f"https://serpapi.com/search.json?engine=google_events&q=Events in {city}&api_key={api_key}"
         response =requests.get(url)
         return response.json()
