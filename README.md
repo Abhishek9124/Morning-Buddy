@@ -1,4 +1,4 @@
-# Morning Buddy 🌅
+# Morning Intelligence Assistant 🌅
 
 A personal morning companion application that helps you start your day with inspiration, weather updates, and personalized news.
 
